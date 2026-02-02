@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix - Our Story</title>
+    <style>
+        /* --- CSS STYLES --- */
+        :root {
+            --primary-red: #e50914;
+            --background-dark: #141414;
+            --text-white: #fff;
+            --text-gray: #aaa;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--background-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.7) 10%, rgba(0,0,0,0));
+            z-index: 1000;
+            transition: background-color 0.3s;
+        }
+
+        .navbar.scrolled {
+            background-color: var(--background-dark);
+        }
+
+        .logo {
+            color: var(--primary-red);
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            width: 100%;
+            /* UPDATE THIS URL TO YOUR MAIN COUPLE PHOTO */
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(20,20,20,1)), url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding-left: 4%;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 5px #000;
+        }
+
+        .hero-desc {
+            font-size: 1.2rem;
+            max-width: 500px;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .hero-buttons .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 10px;
+            transition: opacity 0.2s;
+        }
+
+        .btn-play {
+            background-color: white;
+            color: black;
+        }
+
+        .btn-info {
+            background-color: rgba(109, 109, 110, 0.7);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Rows */
+        .row {
+            margin-bottom: 30px;
+            padding-left: 4%;
+        }
+
+        .row h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .row-posters {
+            display: flex;
+            overflow-y: hidden;
+            overflow-x: scroll;
+            padding: 20px 0;
+        }
+
+        .row-posters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .poster {
+            width: 200px;
+            height: 300px; /* Portrait Ratio */
+            object-fit: cover;
+            margin-right: 15px;
+            border-radius: 4px;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .poster:hover {
+            transform: scale(1.09);
+        }
+
+        /* Video Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .modal-content {
+            width: 80%;
+            max-width: 800px;
+            background: #000;
+            padding: 20px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        .memory-text {
+            color: var(--text-white);
+            margin-top: 15px;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .poster { width: 140px; height: 210px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar" id="navbar">
+        <div class="logo">NETFLIX & US</div>
+    </div>
+
+    <div class="hero">
+        <h1 class="hero-title">Our Love Story</h1>
+        <p class="hero-desc">
+            Season 1 • 2024 - Forever • Romantic Comedy <br><br>
+            Two hearts meet in a chaotic world and decide to create their own universe. 
+            Watch the highlights of our journey together.
+        </p>
+        <div class="hero-buttons">
+            <button class="btn btn-play" onclick="playVideo('https://www.youtube.com/embed/dQw4w9WgXcQ', 'The Day It All Began')">▶ Play</button>
+            <button class="btn btn-info">ℹ More Info</button>
+        </div>
+    </div>
+
+    <div class="row">
+        <h2>Trending Memories</h2>
+        <div class="row-posters">
+            <img src="https://images.unsplash.com/photo-1529619768328-e37af76c6fe5?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Our First Date')">
+            <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('That Trip to the Beach')">
+            <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Funny Faces')">
+            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Anniversary Dinner')">
+            <img src="https://images.unsplash.com/photo-1621600411688-4be93cd68504?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Random Cuddles')">
+             <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Midnight Drives')">
+        </div>
+    </div>
+
+    <div class="row">
+        <h2>Adventures Together</h2>
+        <div class="row-posters">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Mountain Hiking')">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Island Hopping')">
+            <img src="https://images.unsplash.com/photo-1504609773096-104ff2c73ba4?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('City Lights')">
+            <img src="https://images.unsplash.com/photo-1533105070587-82171343d78c?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Road Trip 2023')">
+            <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Camping Night')">
+        </div>
+    </div>
+
+    <div class="row">
+        <h2>Because you ate Pizza</h2>
+        <div class="row-posters">
+            <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Our Favorite Cafe')">
+            <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Cooking Fails')">
+            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Pizza Night')">
+             <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=80" alt="Memory" class="poster" onclick="playMemory('Fancy Dinner')">
+        </div>
+    </div>
+
+    <div id="videoModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div class="modal-content">
+            <iframe id="youtubePlayer" width="100%" height="400" src="" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            
+            <h3 id="memoryTitle" class="memory-text">Memory Title</h3>
+        </div>
+    </div>
+
+    <script>
+        // --- JAVASCRIPT LOGIC ---
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Modal Logic
+        const modal = document.getElementById('videoModal');
+        const player = document.getElementById('youtubePlayer');
+        const title = document.getElementById('memoryTitle');
+
+        // Function to open modal with a specific video
+        function playVideo(videoUrl, memoryName) {
+            modal.style.display = 'flex';
+            // Auto-play parameter added to YouTube URL
+            player.src = videoUrl + "?autoplay=1"; 
+            title.innerText = memoryName;
+        }
+
+        // Function to simulate playing a memory (for images without video)
+        function playMemory(memoryName) {
+            modal.style.display = 'flex';
+            player.style.display = 'none'; // Hide video player if just showing text/image
+            // You could insert an image here instead
+            title.innerText = "Now Playing: " + memoryName + "\n(Imagine a video playing here!)";
+        }
+
+        // Close Modal
+        function closeModal() {
+            modal.style.display = 'none';
+            player.src = ""; // Stop video
+            player.style.display = 'block'; // Reset display
+        }
+
+        // Close modal if clicking outside content
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
